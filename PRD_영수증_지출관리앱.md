@@ -1,5 +1,5 @@
 # PRD: 영수증 지출 관리 앱 (Receipt Expense Tracker)
-### Product Requirements Document | Ver 1.2 | 2026-04-14
+### Product Requirements Document | Ver 1.3 | 2026-04-16
 
 ---
 
@@ -798,9 +798,11 @@ module.exports = {
 | 스타일링 | TailwindCSS | v3+ |
 | HTTP 클라이언트 | Axios | v1+ |
 | 백엔드 | Python FastAPI | v0.111+ |
-| LLM 오케스트레이션 | LangChain | v0.2+ |
+| LLM 오케스트레이션 | LangChain | v1.2.15 |
+| LLM 코어 | LangChain-Core | v1.2.30 |
+| OCR LLM 연동 | LangChain-Upstage | v0.7.7 |
 | OCR LLM | Upstage document-digitization-vision | - |
-| 이미지 처리 | Pillow / pdf2image | - |
+| 이미지 처리 | Pillow / pdf2image | Pillow v12+, pdf2image v1.17 |
 | 데이터 저장 | JSON 파일 | DB 미사용 |
 | 배포 | Vercel | - |
 | 버전 관리 | GitHub | main 브랜치 |
@@ -894,12 +896,15 @@ receipt-tracker/
 fastapi==0.111.0
 uvicorn[standard]==0.29.0
 python-multipart==0.0.9
-langchain==0.2.0
-langchain-upstage==0.1.0
-pillow==10.3.0
+langchain==1.2.15
+langchain-core==1.2.30
+langchain-upstage==0.7.7
+pillow>=11.0.0
 pdf2image==1.17.0
 python-dotenv==1.0.1
 ```
+
+> **참고**: `langchain==0.2.0`, `pillow==10.3.0`은 Python 3.13과 호환되지 않아 위 버전으로 상향 조정되었습니다.
 
 #### 완료 기준
 - [ ] `uvicorn backend.main:app --reload` 실행 시 FastAPI 서버가 정상 기동된다
@@ -1197,4 +1202,4 @@ export default api
 ---
 
 *Receipt Expense Tracker | PRD v1.2 | 본 문서는 프로그램 개요서 v1.0 기반으로 작성되었습니다.*
-*v1.1: 화면 디자인 & 스타일 가이드(섹션 10) 추가 | v1.2: 개발 일정 Phase별 세분화(섹션 13) 추가*
+*v1.1: 화면 디자인 & 스타일 가이드(섹션 10) 추가 | v1.2: 개발 일정 Phase별 세분화(섹션 13) 추가 | v1.3: LangChain 의존성 버전 최신화 (langchain 1.2.15, langchain-core 1.2.30, langchain-upstage 0.7.7, pillow>=11.0.0)*

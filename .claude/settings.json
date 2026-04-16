@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash C:/vibe_coding/claude_ocr_1day/scripts/post_edit_hook.sh",
+            "statusMessage": "PRD 버전 동기화 확인 중..."
+          }
+        ]
+      }
+    ]
+  }
+}
